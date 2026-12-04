@@ -2,6 +2,14 @@
 
 A role-aware, inspectable Werewolf policy and match-analysis toolkit for the AltruAgent tournament. The aim is measured playing strength; this repository does not assume that RL is automatically the best method.
 
+## SLA-style v7 training (25 November 2026)
+
+The frozen Qwen3-30B-A3B proposer and Qwen3-Embedding-4B encoder supply evidence and candidate representations to a trained attention-based actor–critic. The LLM and encoder weights were frozen. This implementation is inspired by SLA and adapted to AltruAgent rules; it is not an exact replication.
+
+The formal run completed 64 training and 16 validation BC games, followed by 28 PPO updates over 224 fresh rollout games. The independent final audit verified checkpoint reload and data lineage. No held-out comparison yet establishes that PPO improved the win rate or that the trained policy works on the live competition platform. The previously validated 2264052 release remains the incumbent.
+
+The full training checkpoint, including learned parameters and optimizer state, is available as `latest.pt` in the [v7 training release](https://github.com/Zhenlong-Zhang/altruagent-werewolf-agent/releases/tag/sla-v7-2831326). SHA-256: `beb6ee43f4656e2abc75f5a72aa90d9e78d3230be32011c45c97daa0a36fb86a`. It is a PyTorch checkpoint; only load model files from sources you trust. This checkpoint does not include the separately distributed frozen Qwen models. See [training summary](docs/sla-v7-training.md).
+
 ## Current strength experiment (19 November 2026)
 
 The frozen Qwen3-8B proposer now supports a frozen MiniLM semantic encoder and a trained attention/PPO actor–critic (30,421 actor parameters, 1,345 critic parameters). The language-model weights remain frozen. Training used30 completed games and136 sampled decisions; the trained artifact is [checkpoint6ca4df8fd98821e6](outputs/strength-round03/job-2123930/selector.json).

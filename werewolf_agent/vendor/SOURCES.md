@@ -13,3 +13,5 @@ MAPPO, MAT, LSPO, CQL or MARSHAL reproduction. New packet serialization,
 controller, rollout accounting, strict protocol validation and checkpoint
 transaction logic are project-specific. Source hashes of these local files
 belong in each frozen training snapshot manifest.
+
+The reference environment in `sla_environment_original.py` is adapted from [zelaix/SLA](https://github.com/zelaix/SLA), commit `c81f4500b0be74e4a270370ba35bb94caceb915b`, under the MIT license retained in `MAPPO_LICENSE`. The target environment adapts its rules for AltruAgent.
